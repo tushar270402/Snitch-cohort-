@@ -7,14 +7,12 @@ export const useAuth = () => {
 
     async function handleRegister({ email, password, contact, fullname, isSeller = false }) {
         const data = await register({ email, password, contact, fullname, isSeller })
-        console.log(data)
         dispatch(setUser(data.user))
         return data.user
     }
 
     async function handleLogin({ email, password }) {
         const data = await login({ email, password })
-        console.log(data)
         dispatch(setUser(data.user))
         return data.user
     }

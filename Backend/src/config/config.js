@@ -18,5 +18,6 @@ export const config = {
     JWT_SECRET: process.env.JWT_SECRET,
     GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
     GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
-    GOOGLE_CALLBACK_URL: process.env.GOOGLE_CALLBACK_URL
+    GOOGLE_CALLBACK_URL: process.env.GOOGLE_CALLBACK_URL,
+    IMAGE_KIT_KEY: process.env.IMAGE_KIT_KEY
 }

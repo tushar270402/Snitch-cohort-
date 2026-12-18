@@ -1,0 +1,19 @@
+import express from "express"
+import { authenticateSeller } from "../middlewares/auth.middleware.js"
+import productController from "../controllers/product.controller.js"
+import multer from "multer"
+import { createProductValidator } from "../validators/product.validator.js"
+
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: {
+        fileSize: 5 * 1024 * 1024
+    }
+})
+
+const router = express.Router()
+
+router.post("/", authenticateSeller, upload.array("images", 7), createProductValidator, productController.createProductCotroller)
+router.get("/seller-products", authenticateSeller, productController.getSellerProductsController)
+
+export default router
